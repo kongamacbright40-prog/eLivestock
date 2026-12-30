@@ -13,15 +13,53 @@ class VetContactsScreen extends StatelessWidget {
     return Scaffold(
       // scaffold id the frame of the page it gives you ready-made spots to fil in
       appBar: AppBar(
-        title: const Text('Find a Vet'),
+        backgroundColor: const Color(0xFFFAF8F3),
+        toolbarHeight: 76,
+        title: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Find a vet',
+              style: TextStyle(
+                color: Color(0xFF1B5E20),
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              'Local veterinary & extension services',
+              style: TextStyle(color: Colors.black54, fontSize: 13),
+            ),
+          ],
+        ),
       ), //this is to set the heading of the page, thats the main title
-      body: ListView.builder(
-        padding: const EdgeInsets.all(16),
-        itemCount: vetContacts.length,
-        itemBuilder: (context, index) {
-          final vet = vetContacts[index];
-          return VetCard(vet: vet);
-        },
+      body: Column(
+        children: [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: TextField(
+              decoration: InputDecoration(
+                hintText: 'Search vets, clinics or towns',
+                prefixIcon: Icon(Icons.search),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(14)),
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.all(16),
+              itemCount: vetContacts.length,
+              itemBuilder: (context, index) {
+                final vet = vetContacts[index];
+                return VetCard(vet: vet);
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -77,10 +115,10 @@ String _roleLabel(VetRole role) {
     case VetRole.vet:
       return 'Vet';
     case VetRole.clinic:
-      return 'clinic';
+      return 'Clinic';
     case VetRole.extensionOfficer:
       return 'Extension officer';
     case VetRole.agrovet:
-      return 'Agrovert';
+      return 'Agrovet';
   }
 }
