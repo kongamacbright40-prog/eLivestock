@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart'; //importting tools so dart can recognise syntax like Scaoffold, Text...
 
+import '../models/vet_contact.dart';
 import '../data/vet_contacts_data.dart';
 
 class VetContactsScreen extends StatelessWidget {
@@ -15,12 +16,71 @@ class VetContactsScreen extends StatelessWidget {
         title: const Text('Find a Vet'),
       ), //this is to set the heading of the page, thats the main title
       body: ListView.builder(
+        padding: const EdgeInsets.all(16),
         itemCount: vetContacts.length,
         itemBuilder: (context, index) {
           final vet = vetContacts[index];
-          return ListTile(title: Text(vet.name), subtitle: Text(vet.area));
+          return VetCard(vet: vet);
         },
       ),
     );
+  }
+}
+
+class VetCard extends StatelessWidget {
+  const VetCard({
+    super.key,
+    required this.vet,
+  }); //showing the card what a vet must contain
+
+  final VetContact vet;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      // container is the box widget contaning the vetcard
+      margin: const EdgeInsets.only(bottom: 12), // the space between each card
+      padding: const EdgeInsets.all(14), //Padding is space inside the box, between the border and the text. .all(14) adds 14 pixels on every side
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey.shade300),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            vet.name,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 4),
+          Text(_roleLabel(vet.role)),
+
+          const SizedBox(height: 8),
+          Text(vet.description),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              const Icon(Icons.location_on_outlined, size: 16),
+              const SizedBox(width: 4),
+              Text(vet.area),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+String _roleLabel(VetRole role) {
+  switch (role) {
+    case VetRole.vet:
+      return 'Vet';
+    case VetRole.clinic:
+      return 'clinic';
+    case VetRole.extensionOfficer:
+      return 'Extension officer';
+    case VetRole.agrovet:
+      return 'Agrovert';
   }
 }
