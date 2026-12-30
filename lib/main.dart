@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// eLivestock application entry point.
 void main() {
   runApp(const MyApp());
 }
