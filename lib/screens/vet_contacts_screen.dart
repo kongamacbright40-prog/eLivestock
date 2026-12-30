@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart'; //importting tools so dart can recognise syntax like Scaoffold, Text...
 
+import '../data/vet_contacts_data.dart';
+
 class VetContactsScreen extends StatelessWidget {
   //creating the blueprint for the screen and stateless means the screen can not be change once it's drawn
   const VetContactsScreen({super.key}); //we have the contructor, thid tell us how the screen is suppose to be created from the blueprint
@@ -12,7 +14,13 @@ class VetContactsScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Find a Vet'),
       ), //this is to set the heading of the page, thats the main title
-      body: const Center(child: Text('Vets will appear here')), // helps put any imput(text)  inthe middle, child is a way of saying put this inside
+      body: ListView.builder(
+        itemCount: vetContacts.length,
+        itemBuilder: (context, index) {
+          final vet = vetContacts[index];
+          return ListTile(title: Text(vet.name), subtitle: Text(vet.area));
+        },
+      ),
     );
   }
 }
