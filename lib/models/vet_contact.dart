@@ -1,4 +1,4 @@
-enum VetRole { vet, clinic, exensionOfficer, agrovet }
+enum VetRole { vet, clinic, extensionOfficer, agrovet }
 
 class VetContact {
   const VetContact({
