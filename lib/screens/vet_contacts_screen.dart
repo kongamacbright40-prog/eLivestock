@@ -12,8 +12,17 @@ class VetContactsScreen extends StatefulWidget {
 }
 
 class _VetContactsScreenState extends State<VetContactsScreen> {
+  String _query = '';
+
   @override
   Widget build(BuildContext context) {
+    final query = _query.trim().toLowerCase();
+    final results = vetContacts.where((vet) {
+      return vet.name.toLowerCase().contains(query) ||
+          vet.description.toLowerCase().contains(query) ||
+          vet.area.toLowerCase().contains(query) ||
+          _roleLabel(vet.role).toLowerCase().contains(query);
+    }).toList();
     // basically setting up the building process of the widget
     return Scaffold(
       // scaffold id the frame of the page it gives you ready-made spots to fil in
@@ -40,10 +49,15 @@ class _VetContactsScreenState extends State<VetContactsScreen> {
       ), //this is to set the heading of the page, thats the main title
       body: Column(
         children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(16, 4, 16, 8),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
             child: TextField(
-              decoration: InputDecoration(
+              onChanged: (value) {
+                setState(() {
+                  _query = value;
+                });
+              },
+              decoration: const InputDecoration(
                 hintText: 'Search vets, clinics or towns',
                 prefixIcon: Icon(Icons.search),
                 filled: true,
@@ -55,14 +69,22 @@ class _VetContactsScreenState extends State<VetContactsScreen> {
             ),
           ),
           Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: vetContacts.length,
-              itemBuilder: (context, index) {
-                final vet = vetContacts[index];
-                return VetCard(vet: vet);
-              },
-            ),
+            child: results.isEmpty
+                ? const Center(
+                    child: Text(
+                      'No vets match your search.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Colors.black54, fontSize: 15),
+                    ),
+                  )
+                : ListView.builder(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: results.length,
+                    itemBuilder: (context, index) {
+                      final vet = results[index];
+                      return VetCard(vet: vet);
+                    },
+                  ),
           ),
         ],
       ),
