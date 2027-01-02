@@ -3,11 +3,16 @@ import 'package:flutter/material.dart'; //importting tools so dart can recognise
 import '../models/vet_contact.dart';
 import '../data/vet_contacts_data.dart';
 
-class VetContactsScreen extends StatelessWidget {
+class VetContactsScreen extends StatefulWidget {
   //creating the blueprint for the screen and stateless means the screen can not be change once it's drawn
   const VetContactsScreen({super.key}); //we have the contructor, thid tell us how the screen is suppose to be created from the blueprint
 
   @override //there is already a build in method for screen blueprint and i'm just replacing it with my own version
+  State<VetContactsScreen> createState() => _VetContactsScreenState();
+}
+
+class _VetContactsScreenState extends State<VetContactsScreen> {
+  @override
   Widget build(BuildContext context) {
     // basically setting up the building process of the widget
     return Scaffold(
